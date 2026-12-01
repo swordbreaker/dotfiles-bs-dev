@@ -2,3 +2,12 @@ onboarding = false
 
 [terminal]
 default_shell = "/usr/bin/zsh"
+
+[ui]
+status_indicators = "symbols"
+
+[ui.sound]
+enabled = true
+
+[ui.toast]
+delivery = "herdr"

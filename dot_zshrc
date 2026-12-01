@@ -4,10 +4,6 @@ ZSH_THEME="robbyrussell"
 
 plugins=(
     git
-    ubuntu
-    python
-    bun
-    uv
     zsh-autosuggestions
     mise)
 
@@ -24,3 +20,10 @@ eval "$(uv generate-shell-completion zsh)"
 
 export EDITOR=hx
 export VISUAL="$EDITOR"
+
+# Completion menu: Tab cycles forward, Shift-Tab backwards.
+# Some terminals send ESC-Tab (^[^I) for Shift+Tab/backtab; zsh's default
+# binding there (self-insert-unmeta) would insert a literal tab character.
+bindkey -M menuselect '^[[Z' reverse-menu-complete
+bindkey -M menuselect '^[^I' reverse-menu-complete
+bindkey -M emacs '^[^I' reverse-menu-complete
