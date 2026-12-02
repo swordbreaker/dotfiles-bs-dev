@@ -3,6 +3,16 @@ set -eu
 
 mise install
 
+# Editor language servers (helix: python via uv tools, web via npm)
+mise exec -- uv tool install ruff ty 2>/dev/null || true
+
+mise exec -- npm i -g typescript typescript-language-server \
+  @vue/language-server @biomejs/biome \
+  @tailwindcss/language-server vscode-langservers-extracted
+
+# Stable path for @vue/typescript-plugin (see helix languages.toml)
+ln -sfn "$(mise exec -- npm root -g)" "$HOME/.local/node_modules"
+
 
 #   CHSH                   - 'no' means the installer will not change the default shell (default: yes)
 #   RUNZSH                 - 'no' means the installer will not run zsh after the install (default: yes)
