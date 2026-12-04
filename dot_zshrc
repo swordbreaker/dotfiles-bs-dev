@@ -9,7 +9,7 @@ plugins=(
 
 source $ZSH/oh-my-zsh.sh
 
-# Toolchain: mise provides helix, pass-cli, oh-my-pi, starship, zoxide, tv, uv.
+# Toolchain: mise provides helix, pass-cli, oh-my-pi, claude, starship, zoxide, tv, uv.
 # Activate before the completion evals below so those tools resolve.
 eval "$(mise activate zsh)"
 
