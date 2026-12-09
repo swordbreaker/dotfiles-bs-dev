@@ -11,3 +11,15 @@ enabled = true
 
 [ui.toast]
 delivery = "herdr"
+
+[[keys.command]]
+key = "prefix+shift+m"
+type = "plugin_action"
+command = "multirepo.feature-new"
+description = "new multirepo feature"
+
+[[keys.command]]
+key = "prefix+shift+u"
+type = "plugin_action"
+command = "multirepo.prune"
+description = "prune orphaned features"
