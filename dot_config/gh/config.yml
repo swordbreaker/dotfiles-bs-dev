@@ -1,0 +1,7 @@
+# gh preferences. Authentication comes from GH_TOKEN (Proton Pass, see
+# dot_config/zsh/private_secrets.zsh.tmpl), not from hosts.yml.
+version: 1
+git_protocol: https
+prompt: enabled
+aliases:
+    co: pr checkout
