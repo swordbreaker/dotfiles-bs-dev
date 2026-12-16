@@ -11,8 +11,6 @@ gh = "latest"
 uv = "0.13.8"
 node = "26.13.0"
 claude = "latest"
-# Proton Pass CLI (secrets, see dot_config/zsh/private_secrets.zsh.tmpl). Not in
-# the mise registry under its short name any more.
 "aqua:protonpass/pass-cli" = "latest"
 "aqua:alibaba/open-code-review" = "latest"
 fzf = "latest"
