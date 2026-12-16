@@ -37,10 +37,14 @@ docker volume):
 pass-cli personal-access-token create --name devcontainer --expiration 1y
 pass-cli personal-access-token access grant --personal-access-token-name devcontainer --vault-name Devcontainer
 
-# in the container
-pass-cli login --pat '<token>'
-chezmoi apply        # renders the secrets; open a new shell
+# on the host (dcc-devcontainer): logs in inside the container + chezmoi apply
+dccdev login
+# or by hand, in the container:
+pass-cli login --pat '<token>' && chezmoi apply && exec zsh
 ```
+
+If a shell starts without secrets, `.zshrc` prints a hint with the command
+to run (only then is pass-cli asked, so normal shell starts stay fast).
 
 Without a pass-cli login the secrets file is rendered empty: the rest of the
 dotfiles still apply. Added a field in Proton Pass? `chezmoi apply` again.

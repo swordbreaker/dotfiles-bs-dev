@@ -27,3 +27,14 @@ export VISUAL="$EDITOR"
 bindkey -M menuselect '^[[Z' reverse-menu-complete
 bindkey -M menuselect '^[^I' reverse-menu-complete
 bindkey -M emacs '^[^I' reverse-menu-complete
+
+# Secrets hint (see dot_config/zsh/private_secrets.zsh.tmpl): warn when the
+# rendered secrets file has no exports. pass-cli is only asked in that case,
+# so a normal shell start costs nothing.
+if [[ -o interactive && -r ~/.config/zsh/secrets.zsh ]] && ! grep -q '^export ' ~/.config/zsh/secrets.zsh; then
+    if pass-cli info >/dev/null 2>&1; then
+        print -P "%F{yellow}secrets:%f pass-cli is logged in, but no secrets are loaded. Run: %Bchezmoi apply && exec zsh%b"
+    else
+        print -P "%F{yellow}secrets:%f not loaded. On the host run %Bdccdev login%b (or here: pass-cli login --pat '<token>' && chezmoi apply)"
+    fi
+fi

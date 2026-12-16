@@ -1,6 +1,7 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
 format = """
+${env_var.DEVCONTAINER_WORKSPACE}\
 [](red)\
 $os\
 $username\
@@ -30,6 +31,13 @@ $line_break\
 $character"""
 
 palette = 'catppuccin_frappe'
+
+# Dev container indicator: a pill before the prompt, only when
+# DEVCONTAINER_WORKSPACE is set (the DCC dev container sets it), so the host
+# prompt is unchanged.
+[env_var.DEVCONTAINER_WORKSPACE]
+variable = "DEVCONTAINER_WORKSPACE"
+format = "[\ue0b6](fg:mauve)[\uf308 dev](bold bg:mauve fg:crust)[\ue0b4](fg:mauve) "
 
 [os]
 disabled = false
