@@ -1,0 +1,7 @@
+# Where the dev container secrets live in Proton Pass: every custom field of
+# pass://<vault>/<item> becomes an exported environment variable named after
+# the field (see dot_config/zsh/private_secrets.zsh.tmpl). Override per
+# machine in ~/.config/chezmoi/chezmoi.toml under [data.secrets].
+[secrets]
+vault = "Devcontainer"
+item = "env"

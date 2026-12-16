@@ -1,0 +1,5 @@
+# Secrets rendered by chezmoi from Proton Pass (dot_config/zsh/private_secrets.zsh.tmpl).
+# In .zshenv so non-interactive shells (agents' tool calls, `devcontainer exec`) get them too.
+if [ -r "$HOME/.config/zsh/secrets.zsh" ]; then
+    . "$HOME/.config/zsh/secrets.zsh"
+fi
